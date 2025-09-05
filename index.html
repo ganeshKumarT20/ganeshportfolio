@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio-Ganesh</title>
+  <meta name="description" content="Simple, single-file dark portfolio with neon borders, resume download, profile, and contact section." />
+  <style>
+    :root {
+      --bg: #090b10;
+      --panel: #0f1220;
+      --text: #e8f6ef;
+      --muted: #a7b6b0;
+      --accent: #e6ede5f6;
+      --accent-soft: rgba(57, 255, 20, 0.25);
+      --maxw: 1120px;
+      --radius: 18px;
+      --shadow: 0 0 0.5rem var(--accent-soft), 0 0 1.25rem rgba(57, 255, 20, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial;
+      color: var(--text);
+      background: radial-gradient(80% 60% at 50% -10%, rgba(57,255,20,0.06), transparent 60%) ,
+                  radial-gradient(60% 50% at 110% 0%, rgba(57,255,20,0.04), transparent 60%),
+                  var(--bg);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 24px; }
+
+    .frame {
+      border: 2px solid var(--accent);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(225, 229, 225, 0.03), rgba(145, 224, 131, 0.01)) , var(--panel);
+      overflow: clip;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(9,11,16,0.7), rgba(9,11,16,0.3));
+      border-bottom: 1px solid rgb(243, 246, 243);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; gap: 12px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav a { color: var(--text); opacity: 0.9; }
+    .nav ul { list-style: none; display: flex; gap: 16px; margin: 0; padding: 0; }
+    .nav a:hover { color: var(--accent); opacity: 1; }
+
+    .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; padding: 42px 22px 22px; }
+    .tag { display: inline-block; border: 1px solid var(--accent); padding: 6px 10px; border-radius: 999px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; box-shadow: var(--shadow); }
+    h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.15; margin: 12px 0; }
+    .lead { color: var(--muted); max-width: 70ch; }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px 16px; border-radius: 14px; font-weight: 600; cursor: pointer; border: 2px solid var(--accent);
+      background: rgba(236, 239, 236, 0.06); color: var(--text); box-shadow: var(--shadow);
+      transition: transform .15s ease, filter .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn.ghost { background: transparent; border-color: rgba(57,255,20,0.55); }
+
+    .card {
+      border: 1.5px solid rgba(57,255,20,0.6);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(242, 246, 241, 0.05), rgba(57,255,20,0.02));
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    section { padding: 26px 22px; }
+    section h2 { font-size: clamp(22px, 4vw, 32px); margin: 0 0 12px; }
+
+    .grid { display: grid; gap: 16px; }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    form { display: grid; gap: 12px; }
+    label { font-weight: 600; }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(57,255,20,0.55);
+      background: rgb(245, 246, 245); color: var(--text);
+      outline: none; accent-color: var(--accent);
+    }
+    input:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(57,255,20,0.18), var(--shadow); }
+    textarea { min-height: 120px; resize: vertical; }
+
+    footer { padding: 18px 22px 26px; color: var(--muted); border-top: 1px dashed rgba(57,255,20,0.35); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid.cols-3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav ul { display: none; }
+      .grid.cols-3, .grid.cols-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="frame" id="top">
+      <header>
+        <nav class="nav">
+          <div class="brand">
+            <span class="dot"></span>
+            <span>Digital Portfolio</span>
+          </div>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <!-- Hero -->
+        <section class="hero">
+          <div>
+            <span class="tag">Ganesh Kumar .T</span>
+            <h1>Building clean, fast, and accessible web experiences.</h1>
+            <p class="lead">I’m a developer focused on crafting performant, user‑friendly interfaces. I love simple architectures, clear copy, and delightful details.</p>
+            <div class="cta-row">
+              <a class="btn" href="resume.pdf" download>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v10m0 0 4-4m-4 4-4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Download Resume
+              </a>
+              <a class="btn ghost" href="#contact">Contact Me</a>
+            </div>
+            <p class="lead" style="margin-top:10px; font-size: 13px;">Place your <strong>resume.pdf</strong> next to this HTML file. The button will download it.</p>
+          </div>
+          <div style="text-align:center;">
+            <img src="profile.jpg" alt="" style="width:220px; height:220px; object-fit:cover; border-radius:50%; border:3px solid #39ff14; box-shadow:0 0 15px rgba(57,255,20,0.5);" />
+          </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+          <h2>About</h2>
+          <div class="grid cols-2">
+            <div class="card">
+              <p>Hello! I’m <strong>GANESH KUMAR. T</strong>, a developer who enjoys turning ideas into neat, dependable products. I keep things simple, ship iteratively, and care a lot about clarity and accessibility.</p>
+            </div>
+            <div class="card">
+              <p><strong>Highlights</strong></p>
+              <ul style="margin:8px 0 0 18px; line-height:1.8">
+                <li>Clean, semantic HTML</li>
+                <li>Accessible, keyboard‑friendly components</li>
+                <li>Responsive layouts with minimal CSS</li>
+                <li>Performance‑first mindset</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+          <h2>Projects</h2>
+          <div class="grid cols-3">
+            <article class="card">
+              <h3>Project One</h3>
+              <p>Short, clear description of what it does and your role.</p>
+              <p><a href="#">View project →</a></p>
+            </article>
+            <article class="card">
+              <h3>Project Two</h3>
+              <p>Why it exists, what you solved, impact/metric if any.</p>
+              <p><a href="#">View project →</a></p>
+            </article>
+            <article class="card">
+              <h3>Project Three</h3>
+              <p>Technologies used and what was interesting to build.</p>
+              <p><a href="#">View project →</a></p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+          <h2>Contact</h2>
+          <div class="grid cols-2">
+            <div class="card">
+              <form id="contactForm">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" placeholder="Your name" required />
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                </div>
+                <div>
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" placeholder="Tell me a bit about your project" required></textarea>
+                </div>
+                <button class="btn" type="submit">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 2 11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2 15 22l-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Send Message
+                </button>
+              </form>
+            </div>
+            <div class="card">
+              <p><strong>Email</strong><br>
+                <a id="emailLink" href="mailto:you@example.com">you@example.com</a>
+              </p>
+              <p><strong>Social</strong><br>
+                <a href="#">GitHub</a> ·
+                <a href="#">LinkedIn</a> ·
+                <a href="#">Instagram</a>
+              </p>
+              <p><strong>Location</strong><br>Thiruvallur, INDIA</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>© <span id="year"></span> Ganesh</span>
+        <a href="#top" class="btn ghost">Back to top ↑</a>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const to = 'you@example.com';
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      const mailtoURL = `mailto:${to}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoURL;
+    });
+  </script>
+</body>
+</html>
